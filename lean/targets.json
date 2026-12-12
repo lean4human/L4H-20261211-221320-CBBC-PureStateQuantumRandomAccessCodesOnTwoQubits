@@ -24,6 +24,30 @@
           "value": "判定两量子比特随机存取码能否仅用纯态编码达到十五比特的一般长度上限，并在最坏情形取得高于猜测的成功率。"
         }
       },
+      "review": {
+        "boundary_cases": "The success threshold excludes one half and allows equality of an individual success probability with the selected lower bound. The rank and trace of each effect may vary under positivity and completeness.",
+        "correspondence": {
+          "conclusion": "The proposition asserts existence of a code at fifteen bits. Its negation rules out every such code at fifteen bits, across all choices of binary measurements.",
+          "correspondence": "Relabel the fifteen positions by the finite Lean index type and represent each pure density operator by a unit vector. The effect expectation agrees with the trace rule under this representation.",
+          "definitions": "A bit string is a function from the position set to two values. A pure state is represented by a complex unit vector of dimension four. Each binary measurement consists of two positive semidefinite Hermitian effects summing to the identity.",
+          "hypotheses": "Section One supplies the unassisted model. Section Two requires a common success bound above one half for all inputs and positions. Section Four gives the measurement and probability rules.",
+          "reviewer": "site-review-fmarsp8zs45V0ZeZnyHTQlVtkw2Ci-pGTZAE7Ckqjk8",
+          "scope": "The frozen question selects the expressly posed fifteen-bit case. The thirteen- and fourteen-bit cases appear in the same sentence and carry their own source coordinates.",
+          "source_statement": "On printed page two, the last sentence of the second paragraph of Section Three expressly asks whether a two-qubit pure-state code can attain fifteen bits."
+        },
+        "dependencies": "The target imports Mathlib. The mathematical correspondence uses the pure-state density representation, the binary specialization of the paper’s measurement model, and the Born trace rule.",
+        "domains": "The code length is fixed at fifteen. Inputs range over every binary string of that length. The receiver has fifteen query positions, with two possible outcomes each, on a four-dimensional complex state space.",
+        "evidence": {
+          "audit_sha256": "5b41149e0e9317b714d0ebcabac3039b611d1f1eb0a3347091ef322cafa21e5d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cca89d32e676423388ad3f2e990dbe2e7bd4d6345404093999c1f7ca6d1aea6e"
+        },
+        "nonvacuity": "The input, position and outcome sets are nonempty. For a fixed encoding and measurements the finite collection of probabilities has a minimum, so strict advantage on each pair is equivalent to a common bound above one half.",
+        "preparer": "site-publication-d1888c359b739d71df42375b83a483ba01bebf16",
+        "reviewer": "site-review-fmarsp8zs45V0ZeZnyHTQlVtkw2Ci-pGTZAE7Ckqjk8",
+        "source_sha256": "6b944a2842e409b347181aeebb159f19ae090e8fbb5013e10b252c608cb72993",
+        "target_digest": "14f1f26405728d3e8fdde4f44df7dcaa434b060f0c031f87e8307e3342ff813e"
+      },
       "source": {
         "authors": [
           "O. Liabøtrø"
@@ -34,7 +58,7 @@
         "revision": "d1888c359b739d71df42375b83a483ba01bebf16",
         "sha256": "6b944a2842e409b347181aeebb159f19ae090e8fbb5013e10b252c608cb72993"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "14f1f26405728d3e8fdde4f44df7dcaa434b060f0c031f87e8307e3342ff813e"
     }
   }
