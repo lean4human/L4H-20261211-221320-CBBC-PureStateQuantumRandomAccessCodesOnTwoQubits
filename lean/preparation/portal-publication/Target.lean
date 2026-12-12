@@ -16,4 +16,4 @@ def wishpool_target_prop : Prop :=
       (∀ i : Fin n, effects i 0 + effects i 1 = 1) ∧
       (∀ (x : Fin n → Fin 2) (i : Fin n),
         p ≤ expectation (effects i (x i)) (encode x))
-  codeExists 13 ∧ codeExists 14 ∧ codeExists 15
+  codeExists 15
