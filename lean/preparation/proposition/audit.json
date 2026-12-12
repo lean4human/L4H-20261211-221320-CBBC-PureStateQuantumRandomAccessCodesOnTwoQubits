@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fixing extra input coordinates gives shorter codes when a longer code exists. The thirteen- and fourteen-bit cases are each expressly posed in the same source sentence.",
+      "clause": "fifteen-bit-existence",
+      "conclusion": "Line nineteen selects affirmative code existence at fifteen bits. A proof supplies a code and a negation excludes all codes at this length.",
+      "definitions": "The fifteen-bit case has fifteen binary input coordinates encoded in two qubits, whose joint complex state space has dimension four.",
+      "dependencies": "The final expression applies the local code existence definition. The only import is Mathlib.",
+      "hypotheses": "The witnesses satisfy the pure-state, binary-measurement and worst-case conditions in the body of the existential definition.",
+      "nonvacuity": "There are fifteen query positions and a nonempty set of binary inputs, so the selected length imposes actual decoding requirements.",
+      "quantifiers": "The outer proposition fixes the length at fifteen. It asks for one code with one threshold governing every input and requested bit.",
+      "scope_and_credit": "Liabøtrø explicitly names fifteen bits in the last sentence of the second paragraph of Section Three on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Normalization excludes the zero vector. A global complex phase preserves the pure density matrix and the probability of every measurement outcome.",
+      "clause": "pure-encoding",
+      "conclusion": "The witnesses specify a normalized pure encoding for every possible input, allowing arbitrary pure states of the two-qubit system.",
+      "definitions": "Each binary string is a function to a two-element index type. Each complex four-coordinate vector has squared norm given by the sum of squared complex moduli.",
+      "dependencies": "The finite sum of complex squared moduli implements the usual inner product norm in the fixed basis of the two-qubit Hilbert space.",
+      "hypotheses": "The squared norm of each assigned vector is one. The corresponding rank-one density matrix is a pure state of the joint two-qubit system.",
+      "nonvacuity": "The input space includes every binary string, and the four-dimensional Hilbert space has unit basis vectors, so the normalization condition has a nonempty domain.",
+      "quantifiers": "A single encoding function assigns a vector to every fifteen-bit input, and the norm condition holds for every input.",
+      "scope_and_credit": "Section Two defines the input-to-state encoding. Section Three supplies the pure-state restriction and the four-dimensional setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arbitrary pure states of the joint system and joint measurements are permitted, including states with entanglement internal to the two transmitted qubits.",
+      "clause": "communication-model",
+      "conclusion": "For any fixed requested position the same pair of effects is applied to every encoded input.",
+      "definitions": "The sender transmits the state represented by the encoding vector. The two effects for a given position describe the receiver’s measurement.",
+      "dependencies": "Equation four of Section Two gives the sequence from the input string via the encoded state to the position-specific decoded outcome.",
+      "hypotheses": "Section One excludes shared randomness and shared entanglement. The witness types use a single encoding and a single family of receiver measurements.",
+      "nonvacuity": "For every position there are inputs with either bit value, so a single position-specific measurement must serve inputs requiring different outputs.",
+      "quantifiers": "The encoding depends on the full input. The receiver’s measurement depends on the requested position and has two effects indexed by the possible decoded values.",
+      "scope_and_credit": "Liabøtrø states the unassisted model in Section One on printed page one and defines the sender and receiver operations in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and identity form one complementary pair of effects. This constant outcome fails on inputs whose requested bit has the other value.",
+      "clause": "two-outcome-measurement",
+      "conclusion": "The witnesses define binary positive operator-valued measurements with nonnegative outcome probabilities summing to one on each unit state.",
+      "definitions": "Hermiticity means equality with the conjugate transpose. A Hermitian quadratic form is real, and nonnegativity on every vector characterizes positive semidefiniteness.",
+      "dependencies": "Section Four gives the positive operator-valued measurement definition and equation seventeen. Equation twenty-one gives projective measurements as a special case.",
+      "hypotheses": "The two effects for each position must add up to the identity on the four-dimensional state space.",
+      "nonvacuity": "The outcome type enumerates both effects, and positivity tests include arbitrary complex vectors across all four coordinates.",
+      "quantifiers": "Both effects at every requested position must be Hermitian and positive semidefinite. Positivity is tested on every complex vector of dimension four.",
+      "scope_and_credit": "The pure-state question restricts the encoding in Section Three. The next paragraph introduces rank-two projectors for Liabøtrø’s numerical search.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero effect gives probability zero and the identity effect gives probability one on each unit vector.",
+      "clause": "born-probability",
+      "conclusion": "The real part of the quadratic form is precisely the displayed expectation of the selected effect in the encoding state.",
+      "definitions": "The double sum multiplies the conjugate row amplitude, the effect entry, and the column amplitude. Its real part equals the trace probability for a pure density matrix.",
+      "dependencies": "Equation eighteen gives the trace rule. Substitution of a pure rank-one density matrix gives the conjugate-amplitude sum in Lean.",
+      "hypotheses": "The state is normalized and the effect is Hermitian and positive semidefinite whenever the expression represents a probability.",
+      "nonvacuity": "The expression sums over all four rows and columns and includes any off-diagonal contribution from a general effect.",
+      "quantifiers": "For each unit input state and either possible outcome, use the corresponding effect of the measurement for the requested position.",
+      "scope_and_credit": "Section Four of Liabøtrø’s paper gives the measurement rule on density matrices. The frozen manuscript gives the pure-state specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One half is excluded as a threshold. Equality with the chosen threshold is permitted, and positivity and completeness bound the probabilities above by one.",
+      "clause": "uniform-success",
+      "conclusion": "The probability of correctness in the worst case meets the same lower bound over the entire collection of input and position pairs.",
+      "definitions": "The correct outcome effect is selected by the input bit at the requested position. Its expectation is the probability of a correct answer.",
+      "dependencies": "Equation three supplies the uniform worst-case criterion. The local expectation and effect definitions identify the probability entering that criterion.",
+      "hypotheses": "The threshold exceeds one half. The correct-outcome expectation must be at least the threshold at every input and requested position.",
+      "nonvacuity": "The set of input and position pairs is finite and nonempty. Its minimum success probability gives a common bound whenever every pair has a strict advantage.",
+      "quantifiers": "A single real threshold is chosen with the encoding and measurements before quantifying over all inputs and requested positions.",
+      "scope_and_credit": "Liabøtrø imposes this criterion for all input strings and bit positions in Section Two and carries it into the pure-state question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cca89d32e676423388ad3f2e990dbe2e7bd4d6345404093999c1f7ca6d1aea6e",
+  "repository": "lean4human/L4H-20261211-221320-CBBC-PureStateQuantumRandomAccessCodesOnTwoQubits",
+  "reviewer_operation": "site-review-fmarsp8zs45V0ZeZnyHTQlVtkw2Ci-pGTZAE7Ckqjk8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source expressly poses the fifteen-bit case in Section Three. The frozen text and Lean capture the full unassisted model in Sections One, Two and Four with the pure-state restriction from Section Three. The clauses cover the code length, complete assignment of normalized states, position-dependent decoding, both effect conditions, the Born probability, and the strict worst-case criterion for every input and position. The two shorter lengths have source coordinates of their own and lie outside this frozen adjudication.",
+  "source_digest": "6b944a2842e409b347181aeebb159f19ae090e8fbb5013e10b252c608cb72993",
+  "target_id": "proposition"
+}

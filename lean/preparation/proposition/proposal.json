@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determine whether a quantum random access code can encode fifteen classical bits into a pure state of two qubits and recover any requested bit with worst-case success probability strictly greater than $\\tfrac12$.",
+      "id": "fifteen-bit-existence",
+      "lean_fragment": "      (∀ (x : Fin n → Fin 2) (i : Fin n),\n        p ≤ expectation (effects i (x i)) (encode x))\n  codeExists 15",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The code must supply a unit vector $\\psi_x\\in\\mathbb{C}^4$ for every input $x\\in\\{0,1\\}^{15}$",
+      "id": "pure-encoding",
+      "lean_fragment": "    ∃ (encode : (Fin n → Fin 2) → Fin 4 → ℂ)\n      (effects : Fin n → Fin 2 → Matrix (Fin 4) (Fin 4) ℂ) (p : ℝ),\n      (1 / 2 : ℝ) < p ∧\n      (∀ x : Fin n → Fin 2,\n        Finset.sum Finset.univ (fun r : Fin 4 => Complex.normSq (encode x r)) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sender and receiver share neither randomness nor entanglement. The receiver chooses the measurement using the requested bit position.",
+      "id": "communication-model",
+      "lean_fragment": "    ∃ (encode : (Fin n → Fin 2) → Fin 4 → ℂ)\n      (effects : Fin n → Fin 2 → Matrix (Fin 4) (Fin 4) ℂ) (p : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $i$, both effects $E_{i,0}$ and $E_{i,1}$ are positive semidefinite Hermitian operators on $\\mathbb{C}^4$ and $E_{i,0}+E_{i,1}=I_4$.",
+      "id": "two-outcome-measurement",
+      "lean_fragment": "      (∀ (i : Fin n) (b : Fin 2),\n        Matrix.conjTranspose (effects i b) = effects i b ∧\n          (∀ v : Fin 4 → ℂ, 0 ≤ expectation (effects i b) v)) ∧\n      (∀ i : Fin n, effects i 0 + effects i 1 = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On a unit state $\\psi_x$, the probability of outcome $b$ is $\\langle\\psi_x,E_{i,b}\\psi_x\\rangle$.",
+      "id": "born-probability",
+      "lean_fragment": "  let expectation (effect : Matrix (Fin 4) (Fin 4) ℂ) (v : Fin 4 → ℂ) : ℝ :=\n    Complex.re (Finset.sum Finset.univ (fun r : Fin 4 =>\n      Finset.sum Finset.univ (fun c : Fin 4 => star (v r) * effect r c * v c)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and a real number $p>\\tfrac12$ such that\n$$\\langle\\psi_x,E_{i,x_i}\\psi_x\\rangle\\ge p\\qquad\\text{for every input }x\\text{ and every position }i.$$",
+      "id": "uniform-success",
+      "lean_fragment": "    ∃ (encode : (Fin n → Fin 2) → Fin 4 → ℂ)\n      (effects : Fin n → Fin 2 → Matrix (Fin 4) (Fin 4) ℂ) (p : ℝ),\n      (1 / 2 : ℝ) < p ∧\n      (∀ x : Fin n → Fin 2,\n        Finset.sum Finset.univ (fun r : Fin 4 => Complex.normSq (encode x r)) = 1) ∧\n      (∀ (i : Fin n) (b : Fin 2),\n        Matrix.conjTranspose (effects i b) = effects i b ∧\n          (∀ v : Fin 4 → ℂ, 0 ≤ expectation (effects i b) v)) ∧\n      (∀ i : Fin n, effects i 0 + effects i 1 = 1) ∧\n      (∀ (x : Fin n → Fin 2) (i : Fin n),\n        p ≤ expectation (effects i (x i)) (encode x))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1888c359b739d71df42375b83a483ba01bebf16",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether a fifteen-bit code exists with pure two-qubit encodings, a two-outcome measurement for each requested position, and a common success probability strictly above one half for every input and position.",
+      "credit": "O. Liabøtrø posed the question in the second arXiv version of Improved Classical and Quantum Random Access Codes, on printed page two in the second paragraph of Section Three. Liabøtrø also reported the twelve-bit numerical example in Table One.",
+      "motivation": "The general length limit for a random access code on two qubits is fifteen bits. Liabøtrø reported a numerical pure-state code for twelve bits and asked whether the longest length can be reached with pure encoding and a worst-case advantage over guessing.",
+      "statement": "Determine whether a quantum random access code can encode fifteen classical bits into a pure state of two qubits and recover any requested bit with worst-case success probability strictly greater than $\\tfrac12$.\n\nThe code must supply a unit vector $\\psi_x\\in\\mathbb{C}^4$ for every input $x\\in\\{0,1\\}^{15}$, a binary measurement $(E_{i,0},E_{i,1})$ for each bit position $i\\in\\{1,\\dots,15\\}$, and a real number $p>\\tfrac12$ such that\n$$\\langle\\psi_x,E_{i,x_i}\\psi_x\\rangle\\ge p\\qquad\\text{for every input }x\\text{ and every position }i.$$",
+      "title": "Fifteen-bit pure-state quantum random access codes on two qubits"
+    },
+    "zh": {
+      "contribution": "冻结命题问是否存在一个十五比特码，使每个输入串都编码为两量子比特的纯态，每个请求位置各有一个二结果测量，且所有输入串和请求位置共享一个严格大于二分之一的成功率下界。",
+      "credit": "O. Liabøtrø 在《改进的经典与量子随机存取码》arXiv 第二版印刷页第二页第三节第二段提出了这个问题，并在表一报告了十二比特纯态数值例。",
+      "motivation": "两量子比特随机存取码的一般长度上限为十五比特。O. Liabøtrø 报告了十二比特纯态数值码，并明确询问仅用纯态编码能否达到这一长度上限，同时在最坏情形下优于猜测。",
+      "statement": "判断是否存在一个量子随机存取码，将十五个经典比特编码为两个量子比特的纯态，并以严格大于 $\\tfrac12$ 的最坏情形成功概率恢复所请求的任意一个比特。\n\n编码须为每个输入串 $x\\in\\{0,1\\}^{15}$ 指定一个单位向量 $\\psi_x\\in\\mathbb{C}^4$，并为每个比特位置 $i\\in\\{1,\\dots,15\\}$ 指定一个二结果测量 $(E_{i,0},E_{i,1})$。须存在同一个实数 $p>\\tfrac12$，使得\n$$\\langle\\psi_x,E_{i,x_i}\\psi_x\\rangle\\ge p\\qquad\\text{对每个输入串 }x\\text{ 和每个比特位置 }i\\text{ 成立。}$$",
+      "title": "两量子比特上的十五比特纯态量子随机存取码"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221320-CBBC-PureStateQuantumRandomAccessCodesOnTwoQubits",
+  "review_scope": {
+    "boundary_cases": "The success threshold excludes one half and allows equality of an individual success probability with the selected lower bound. The rank and trace of each effect may vary under positivity and completeness.",
+    "correspondence": {
+      "conclusion": "The proposition asserts existence of a code at fifteen bits. Its negation rules out every such code at fifteen bits, across all choices of binary measurements.",
+      "correspondence": "Relabel the fifteen positions by the finite Lean index type and represent each pure density operator by a unit vector. The effect expectation agrees with the trace rule under this representation.",
+      "definitions": "A bit string is a function from the position set to two values. A pure state is represented by a complex unit vector of dimension four. Each binary measurement consists of two positive semidefinite Hermitian effects summing to the identity.",
+      "hypotheses": "Section One supplies the unassisted model. Section Two requires a common success bound above one half for all inputs and positions. Section Four gives the measurement and probability rules.",
+      "reviewer": "site-review-fmarsp8zs45V0ZeZnyHTQlVtkw2Ci-pGTZAE7Ckqjk8",
+      "scope": "The frozen question selects the expressly posed fifteen-bit case. The thirteen- and fourteen-bit cases appear in the same sentence and carry their own source coordinates.",
+      "source_statement": "On printed page two, the last sentence of the second paragraph of Section Three expressly asks whether a two-qubit pure-state code can attain fifteen bits."
+    },
+    "dependencies": "The target imports Mathlib. The mathematical correspondence uses the pure-state density representation, the binary specialization of the paper’s measurement model, and the Born trace rule.",
+    "domains": "The code length is fixed at fifteen. Inputs range over every binary string of that length. The receiver has fifteen query positions, with two possible outcomes each, on a four-dimensional complex state space.",
+    "nonvacuity": "The input, position and outcome sets are nonempty. For a fixed encoding and measurements the finite collection of probabilities has a minimum, so strict advantage on each pair is equivalent to a common bound above one half.",
+    "preparer": "site-publication-d1888c359b739d71df42375b83a483ba01bebf16",
+    "reviewer": "site-review-fmarsp8zs45V0ZeZnyHTQlVtkw2Ci-pGTZAE7Ckqjk8",
+    "source_sha256": "6b944a2842e409b347181aeebb159f19ae090e8fbb5013e10b252c608cb72993",
+    "target_digest": "14f1f26405728d3e8fdde4f44df7dcaa434b060f0c031f87e8307e3342ff813e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "O. Liabøtrø"
+    ],
+    "locator": "Second arXiv version, printed page two, Section Three, second paragraph, the fifteen-bit case in the last sentence.",
+    "path": "README.md",
+    "prior_credit": "O. Liabøtrø posed the question and reported a numerical pure-state code for twelve input bits in the first table.",
+    "revision": "d1888c359b739d71df42375b83a483ba01bebf16",
+    "sha256": "6b944a2842e409b347181aeebb159f19ae090e8fbb5013e10b252c608cb72993"
+  },
+  "source_digest": "6b944a2842e409b347181aeebb159f19ae090e8fbb5013e10b252c608cb72993",
+  "sources": {
+    "README.md": {
+      "sha256": "6b944a2842e409b347181aeebb159f19ae090e8fbb5013e10b252c608cb72993"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let expectation (effect : Matrix (Fin 4) (Fin 4) ℂ) (v : Fin 4 → ℂ) : ℝ :=\n    Complex.re (Finset.sum Finset.univ (fun r : Fin 4 =>\n      Finset.sum Finset.univ (fun c : Fin 4 => star (v r) * effect r c * v c)))\n  let codeExists (n : ℕ) : Prop :=\n    ∃ (encode : (Fin n → Fin 2) → Fin 4 → ℂ)\n      (effects : Fin n → Fin 2 → Matrix (Fin 4) (Fin 4) ℂ) (p : ℝ),\n      (1 / 2 : ℝ) < p ∧\n      (∀ x : Fin n → Fin 2,\n        Finset.sum Finset.univ (fun r : Fin 4 => Complex.normSq (encode x r)) = 1) ∧\n      (∀ (i : Fin n) (b : Fin 2),\n        Matrix.conjTranspose (effects i b) = effects i b ∧\n          (∀ v : Fin 4 → ℂ, 0 ≤ expectation (effects i b) v)) ∧\n      (∀ i : Fin n, effects i 0 + effects i 1 = 1) ∧\n      (∀ (x : Fin n → Fin 2) (i : Fin n),\n        p ≤ expectation (effects i (x i)) (encode x))\n  codeExists 15\n",
+    "state": "preparing",
+    "target_digest": "14f1f26405728d3e8fdde4f44df7dcaa434b060f0c031f87e8307e3342ff813e"
+  },
+  "target_id": "proposition"
+}
