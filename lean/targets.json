@@ -14,28 +14,28 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "For each $n\\in\\{13,14,15\\}$, determine whether there is a quantum random access code that encodes $n$ classical bits into a pure state of two qubits and recovers any requested bit with worst-case success probability strictly greater than $\\tfrac12$.\n\nFor each length, the code must supply a unit vector $\\psi_x\\in\\mathbb{C}^4$ for every input $x\\in\\{0,1\\}^n$, a binary measurement $(E_{i,0},E_{i,1})$ for each bit position $i\\in\\{1,\\dots,n\\}$, and a real number $p>\\tfrac12$ such that\n$$\\langle\\psi_x,E_{i,x_i}\\psi_x\\rangle\\ge p\\qquad\\text{for every input }x\\text{ and every position }i.$$",
-          "title": "Pure-state quantum random access codes on two qubits",
-          "value": "Determines which of the three remaining input lengths can be attained with pure two-qubit encodings and a worst-case advantage over guessing."
+          "statement": "Determine whether a quantum random access code can encode fifteen classical bits into a pure state of two qubits and recover any requested bit with worst-case success probability strictly greater than $\\tfrac12$.\n\nThe code must supply a unit vector $\\psi_x\\in\\mathbb{C}^4$ for every input $x\\in\\{0,1\\}^{15}$, a binary measurement $(E_{i,0},E_{i,1})$ for each bit position $i\\in\\{1,\\dots,15\\}$, and a real number $p>\\tfrac12$ such that\n$$\\langle\\psi_x,E_{i,x_i}\\psi_x\\rangle\\ge p\\qquad\\text{for every input }x\\text{ and every position }i.$$",
+          "title": "Fifteen-bit pure-state quantum random access codes on two qubits",
+          "value": "Settles whether the general fifteen-bit length limit for two-qubit random access codes can be reached using pure encoding states with a worst-case advantage over guessing."
         },
         "zh": {
-          "statement": "对 $n\\in\\{13,14,15\\}$ 逐一判断，是否存在一个量子随机存取码，将 $n$ 个经典比特编码为两个量子比特的纯态，并以严格大于 $\\tfrac12$ 的最坏情形成功概率恢复所请求的任意一个比特。\n\n对于每个码长，编码须为每个输入串 $x\\in\\{0,1\\}^n$ 指定一个单位向量 $\\psi_x\\in\\mathbb{C}^4$，并为每个比特位置 $i\\in\\{1,\\dots,n\\}$ 指定一个二结果测量 $(E_{i,0},E_{i,1})$。须存在同一个实数 $p>\\tfrac12$，使得\n$$\\langle\\psi_x,E_{i,x_i}\\psi_x\\rangle\\ge p\\qquad\\text{对每个输入串 }x\\text{ 和每个比特位置 }i\\text{ 成立。}$$",
-          "title": "两量子比特上的纯态量子随机存取码",
-          "value": "确定剩余的三种输入长度中，哪些可用两个量子比特的纯态编码，并在最坏情形下取得高于猜测的成功率。"
+          "statement": "判断是否存在一个量子随机存取码，将十五个经典比特编码为两个量子比特的纯态，并以严格大于 $\\tfrac12$ 的最坏情形成功概率恢复所请求的任意一个比特。\n\n编码须为每个输入串 $x\\in\\{0,1\\}^{15}$ 指定一个单位向量 $\\psi_x\\in\\mathbb{C}^4$，并为每个比特位置 $i\\in\\{1,\\dots,15\\}$ 指定一个二结果测量 $(E_{i,0},E_{i,1})$。须存在同一个实数 $p>\\tfrac12$，使得\n$$\\langle\\psi_x,E_{i,x_i}\\psi_x\\rangle\\ge p\\qquad\\text{对每个输入串 }x\\text{ 和每个比特位置 }i\\text{ 成立。}$$",
+          "title": "两量子比特上的十五比特纯态量子随机存取码",
+          "value": "判定两量子比特随机存取码能否仅用纯态编码达到十五比特的一般长度上限，并在最坏情形取得高于猜测的成功率。"
         }
       },
       "source": {
         "authors": [
           "O. Liabøtrø"
         ],
-        "locator": "Second arXiv version, Section Three, second paragraph, on printed page two. See also the success criterion in Section Two and the measurement model in Section Four.",
+        "locator": "Second arXiv version, printed page two, Section Three, second paragraph, the fifteen-bit case in the last sentence.",
         "path": "README.md",
         "prior_credit": "O. Liabøtrø posed the question and reported a numerical pure-state code for twelve input bits in the first table.",
-        "revision": "7cdce60d14cd5dc236ac78ba03668d7977e4d5f6",
-        "sha256": "dcae4a2f510ea58d9cb5477506d4d05a9454f36699ea56d92b02b99a87f369dd"
+        "revision": "d1888c359b739d71df42375b83a483ba01bebf16",
+        "sha256": "6b944a2842e409b347181aeebb159f19ae090e8fbb5013e10b252c608cb72993"
       },
       "state": "preparing",
-      "target_digest": "42e44a0cf3315d3860dc49eeb953d8f04a26d78a89d1eec1ca2929bd9e158076"
+      "target_digest": "14f1f26405728d3e8fdde4f44df7dcaa434b060f0c031f87e8307e3342ff813e"
     }
   }
 }
